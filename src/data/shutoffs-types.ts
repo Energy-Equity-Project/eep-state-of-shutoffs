@@ -122,10 +122,31 @@ export interface OwnershipRow {
   weighted_shutoff_rate: number | null;
 }
 
+export interface RateBucketDef {
+  key: string;
+  label: string;
+  min: number;
+  max: number | null;
+}
+
+export interface RateBucketCell {
+  key: string;
+  utility_count: number;
+  share_of_rated_utilities: number;
+}
+
+export interface RateBucketRow {
+  ownership: string;
+  rated_utility_count: number;
+  unrated_utility_count: number;
+  buckets: RateBucketCell[];
+}
+
 export interface OwnershipFuelMetrics {
   national_shutoffs_total: number | null;
   national_customers_total: number | null;
   rows: OwnershipRow[];
+  rate_bucket_rows: RateBucketRow[];
 }
 
 export interface OwnershipMetrics {
@@ -135,6 +156,7 @@ export interface OwnershipMetrics {
   other_includes: string[];
   excludes_bad_data_rows: boolean;
   excluded_utility_count: number;
+  rate_buckets: RateBucketDef[];
   electric: OwnershipFuelMetrics;
   gas: OwnershipFuelMetrics;
 }

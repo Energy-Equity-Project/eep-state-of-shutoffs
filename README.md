@@ -30,6 +30,7 @@ Production: [`https://tsunami-of-shutoffs.org/`](https://https://tsunami-of-shut
 | **EIA Form 112** — 2024 Residential Utility Disconnections Report (published April 14, 2026) | Primary data on shutoffs, final notices, reconnections, customer counts (electric + gas), reported by state × month | `records[]`, `aggregates.*` |
 | **EIA-861** (electric) and **EIA-176** (gas) | Average monthly residential utility bills per state, 2020–2024, and 5-year percent/dollar change | `cost_metrics.*` |
 | **ACS 1-Year** (variable `B25001_001E`) | Occupied housing unit counts per state; denominator in the shutoff pipeline visualization | `household_metrics.*` |
+| **EIA-112**, utility-level | Shutoffs by ownership class, and — per fuel — the share of utilities falling into each shutoff-rate band | `ownership_metrics.*`, including `ownership_metrics.rate_buckets` and `ownership_metrics.{electric,gas}.rate_bucket_rows` |
 
 The app consumes a single pre-processed JSON file. **Shape is documented in [`shutoffs-json-schema.md`](./shutoffs-json-schema.md)** and typed in `src/data/shutoffs-types.ts`. Builds fetch from S3 via the content collection defined in `src/content.config.ts`:
 
@@ -71,6 +72,8 @@ Components on the page:
 - `NationalKpiRow` — headline national statistics (e.g., total shutoffs, total notices)
 - `MetricBar` — top 3 and bottom 3 states for the selected metric
 - `ScrollableRankList` — full ranked list of states
+- `OwnershipTable` — shutoffs by utility ownership class (electric/gas toggle)
+- `RateDistributionTable` — share of utilities in each ownership class falling into each shutoff-rate band (its own electric/gas toggle)
 
 All aggregates are computed at build time from `src/data/shutoffs.json` through helpers in `src/lib/shutoffs.ts` (see `getAllStateAnnual`, `getNationalMonthly`, `getStateRankings`, etc.).
 

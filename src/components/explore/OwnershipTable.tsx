@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { OwnershipMetrics } from '../../data/shutoffs-types';
 import { formatCount, formatCondensed, formatPercent } from '../../lib/format';
+import { ownershipSwatchColor } from '../../lib/ownership';
 import SegmentedControl from './SegmentedControl';
 
 interface Props {
@@ -8,17 +9,6 @@ interface Props {
 }
 
 type FuelKey = 'electric' | 'gas';
-
-const OWNERSHIP_COLORS: Record<string, string> = {
-  'Investor Owned': 'var(--color-accent)',
-  Municipal: 'var(--color-pipeline-fill)',
-  Cooperative: 'var(--color-pipeline-reconnect)',
-  Other: 'var(--color-neutral-bar)',
-};
-
-function ownershipSwatchColor(ownership: string): string {
-  return OWNERSHIP_COLORS[ownership] ?? 'var(--color-neutral-bar)';
-}
 
 export default function OwnershipTable({ metrics }: Props) {
   const [fuel, setFuel] = useState<FuelKey>('electric');

@@ -15,6 +15,7 @@ import HexMap from './HexMap';
 import NationalKpiRow from './NationalKpiRow';
 import ScrollableRankList from './ScrollableRankList';
 import OwnershipTable from './OwnershipTable';
+import RateDistributionTable from './RateDistributionTable';
 
 interface Props {
   year: number;
@@ -146,6 +147,7 @@ export default function NationalTrendsView({ year, totals, stateAnnual, shutoffR
       </div>
 
       {ownership && <OwnershipTable metrics={ownership} />}
+      {ownership?.rate_buckets && <RateDistributionTable metrics={ownership} />}
     </div>
   );
 }

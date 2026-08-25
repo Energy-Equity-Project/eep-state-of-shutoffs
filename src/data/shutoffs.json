@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-25T17:29:35.735862+00:00",
+  "generated_at": "2026-08-25T20:04:21.548320+00:00",
   "source_file": "20-04-2026-eia-112-shutoffs.csv",
   "year": 2024,
   "records": [
@@ -18338,6 +18338,50 @@
     ],
     "excludes_bad_data_rows": true,
     "excluded_utility_count": 145,
+    "rate_buckets": [
+      {
+        "key": "0_2",
+        "label": "0\u20132%",
+        "min": 0.0,
+        "max": 0.02
+      },
+      {
+        "key": "2_5",
+        "label": "2\u20135%",
+        "min": 0.02,
+        "max": 0.05
+      },
+      {
+        "key": "5_10",
+        "label": "5\u201310%",
+        "min": 0.05,
+        "max": 0.1
+      },
+      {
+        "key": "10_20",
+        "label": "10\u201320%",
+        "min": 0.1,
+        "max": 0.2
+      },
+      {
+        "key": "20_30",
+        "label": "20\u201330%",
+        "min": 0.2,
+        "max": 0.3
+      },
+      {
+        "key": "30_40",
+        "label": "30\u201340%",
+        "min": 0.3,
+        "max": 0.4
+      },
+      {
+        "key": "40_plus",
+        "label": "40%+",
+        "min": 0.4,
+        "max": null
+      }
+    ],
     "electric": {
       "national_shutoffs_total": 12576426,
       "national_customers_total": 132455090.08333336,
@@ -18373,6 +18417,218 @@
           "shutoffs": 165103,
           "share_of_national_shutoffs": 0.013127974513585975,
           "weighted_shutoff_rate": 0.04041249861704137
+        }
+      ],
+      "rate_bucket_rows": [
+        {
+          "ownership": "Investor Owned",
+          "rated_utility_count": 169,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 36,
+              "share_of_rated_utilities": 0.21301775147928995
+            },
+            {
+              "key": "2_5",
+              "utility_count": 72,
+              "share_of_rated_utilities": 0.4260355029585799
+            },
+            {
+              "key": "5_10",
+              "utility_count": 28,
+              "share_of_rated_utilities": 0.16568047337278108
+            },
+            {
+              "key": "10_20",
+              "utility_count": 23,
+              "share_of_rated_utilities": 0.13609467455621302
+            },
+            {
+              "key": "20_30",
+              "utility_count": 6,
+              "share_of_rated_utilities": 0.03550295857988166
+            },
+            {
+              "key": "30_40",
+              "utility_count": 3,
+              "share_of_rated_utilities": 0.01775147928994083
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.005917159763313609
+            }
+          ]
+        },
+        {
+          "ownership": "Municipal",
+          "rated_utility_count": 448,
+          "unrated_utility_count": 1,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 86,
+              "share_of_rated_utilities": 0.19196428571428573
+            },
+            {
+              "key": "2_5",
+              "utility_count": 78,
+              "share_of_rated_utilities": 0.17410714285714285
+            },
+            {
+              "key": "5_10",
+              "utility_count": 94,
+              "share_of_rated_utilities": 0.20982142857142858
+            },
+            {
+              "key": "10_20",
+              "utility_count": 112,
+              "share_of_rated_utilities": 0.25
+            },
+            {
+              "key": "20_30",
+              "utility_count": 35,
+              "share_of_rated_utilities": 0.078125
+            },
+            {
+              "key": "30_40",
+              "utility_count": 17,
+              "share_of_rated_utilities": 0.03794642857142857
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 26,
+              "share_of_rated_utilities": 0.05803571428571429
+            }
+          ]
+        },
+        {
+          "ownership": "Cooperative",
+          "rated_utility_count": 517,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 144,
+              "share_of_rated_utilities": 0.27852998065764023
+            },
+            {
+              "key": "2_5",
+              "utility_count": 142,
+              "share_of_rated_utilities": 0.2746615087040619
+            },
+            {
+              "key": "5_10",
+              "utility_count": 104,
+              "share_of_rated_utilities": 0.2011605415860735
+            },
+            {
+              "key": "10_20",
+              "utility_count": 82,
+              "share_of_rated_utilities": 0.15860735009671179
+            },
+            {
+              "key": "20_30",
+              "utility_count": 27,
+              "share_of_rated_utilities": 0.05222437137330754
+            },
+            {
+              "key": "30_40",
+              "utility_count": 5,
+              "share_of_rated_utilities": 0.009671179883945842
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 13,
+              "share_of_rated_utilities": 0.025145067698259187
+            }
+          ]
+        },
+        {
+          "ownership": "Other",
+          "rated_utility_count": 51,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 18,
+              "share_of_rated_utilities": 0.35294117647058826
+            },
+            {
+              "key": "2_5",
+              "utility_count": 13,
+              "share_of_rated_utilities": 0.2549019607843137
+            },
+            {
+              "key": "5_10",
+              "utility_count": 11,
+              "share_of_rated_utilities": 0.21568627450980393
+            },
+            {
+              "key": "10_20",
+              "utility_count": 6,
+              "share_of_rated_utilities": 0.11764705882352941
+            },
+            {
+              "key": "20_30",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.0196078431372549
+            },
+            {
+              "key": "30_40",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.0196078431372549
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.0196078431372549
+            }
+          ]
+        },
+        {
+          "ownership": "All",
+          "rated_utility_count": 1185,
+          "unrated_utility_count": 1,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 284,
+              "share_of_rated_utilities": 0.23966244725738398
+            },
+            {
+              "key": "2_5",
+              "utility_count": 305,
+              "share_of_rated_utilities": 0.25738396624472576
+            },
+            {
+              "key": "5_10",
+              "utility_count": 237,
+              "share_of_rated_utilities": 0.2
+            },
+            {
+              "key": "10_20",
+              "utility_count": 223,
+              "share_of_rated_utilities": 0.1881856540084388
+            },
+            {
+              "key": "20_30",
+              "utility_count": 69,
+              "share_of_rated_utilities": 0.05822784810126582
+            },
+            {
+              "key": "30_40",
+              "utility_count": 26,
+              "share_of_rated_utilities": 0.021940928270042195
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 41,
+              "share_of_rated_utilities": 0.03459915611814346
+            }
+          ]
         }
       ]
     },
@@ -18411,6 +18667,218 @@
           "shutoffs": 27462,
           "share_of_national_shutoffs": 0.018840934678310696,
           "weighted_shutoff_rate": 0.04048518237460147
+        }
+      ],
+      "rate_bucket_rows": [
+        {
+          "ownership": "Investor Owned",
+          "rated_utility_count": 236,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 126,
+              "share_of_rated_utilities": 0.5338983050847458
+            },
+            {
+              "key": "2_5",
+              "utility_count": 75,
+              "share_of_rated_utilities": 0.3177966101694915
+            },
+            {
+              "key": "5_10",
+              "utility_count": 29,
+              "share_of_rated_utilities": 0.1228813559322034
+            },
+            {
+              "key": "10_20",
+              "utility_count": 5,
+              "share_of_rated_utilities": 0.0211864406779661
+            },
+            {
+              "key": "20_30",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.00423728813559322
+            },
+            {
+              "key": "30_40",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            }
+          ]
+        },
+        {
+          "ownership": "Municipal",
+          "rated_utility_count": 519,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 182,
+              "share_of_rated_utilities": 0.35067437379576105
+            },
+            {
+              "key": "2_5",
+              "utility_count": 107,
+              "share_of_rated_utilities": 0.20616570327552985
+            },
+            {
+              "key": "5_10",
+              "utility_count": 90,
+              "share_of_rated_utilities": 0.17341040462427745
+            },
+            {
+              "key": "10_20",
+              "utility_count": 88,
+              "share_of_rated_utilities": 0.16955684007707128
+            },
+            {
+              "key": "20_30",
+              "utility_count": 29,
+              "share_of_rated_utilities": 0.055876685934489405
+            },
+            {
+              "key": "30_40",
+              "utility_count": 12,
+              "share_of_rated_utilities": 0.023121387283236993
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 11,
+              "share_of_rated_utilities": 0.02119460500963391
+            }
+          ]
+        },
+        {
+          "ownership": "Cooperative",
+          "rated_utility_count": 25,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 15,
+              "share_of_rated_utilities": 0.6
+            },
+            {
+              "key": "2_5",
+              "utility_count": 7,
+              "share_of_rated_utilities": 0.28
+            },
+            {
+              "key": "5_10",
+              "utility_count": 2,
+              "share_of_rated_utilities": 0.08
+            },
+            {
+              "key": "10_20",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.04
+            },
+            {
+              "key": "20_30",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            },
+            {
+              "key": "30_40",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            }
+          ]
+        },
+        {
+          "ownership": "Other",
+          "rated_utility_count": 37,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 4,
+              "share_of_rated_utilities": 0.10810810810810811
+            },
+            {
+              "key": "2_5",
+              "utility_count": 23,
+              "share_of_rated_utilities": 0.6216216216216216
+            },
+            {
+              "key": "5_10",
+              "utility_count": 7,
+              "share_of_rated_utilities": 0.1891891891891892
+            },
+            {
+              "key": "10_20",
+              "utility_count": 2,
+              "share_of_rated_utilities": 0.05405405405405406
+            },
+            {
+              "key": "20_30",
+              "utility_count": 1,
+              "share_of_rated_utilities": 0.02702702702702703
+            },
+            {
+              "key": "30_40",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 0,
+              "share_of_rated_utilities": 0.0
+            }
+          ]
+        },
+        {
+          "ownership": "All",
+          "rated_utility_count": 817,
+          "unrated_utility_count": 0,
+          "buckets": [
+            {
+              "key": "0_2",
+              "utility_count": 327,
+              "share_of_rated_utilities": 0.40024479804161567
+            },
+            {
+              "key": "2_5",
+              "utility_count": 212,
+              "share_of_rated_utilities": 0.2594859241126071
+            },
+            {
+              "key": "5_10",
+              "utility_count": 128,
+              "share_of_rated_utilities": 0.15667074663402691
+            },
+            {
+              "key": "10_20",
+              "utility_count": 96,
+              "share_of_rated_utilities": 0.1175030599755202
+            },
+            {
+              "key": "20_30",
+              "utility_count": 31,
+              "share_of_rated_utilities": 0.037943696450428395
+            },
+            {
+              "key": "30_40",
+              "utility_count": 12,
+              "share_of_rated_utilities": 0.014687882496940025
+            },
+            {
+              "key": "40_plus",
+              "utility_count": 11,
+              "share_of_rated_utilities": 0.01346389228886169
+            }
+          ]
         }
       ]
     }
