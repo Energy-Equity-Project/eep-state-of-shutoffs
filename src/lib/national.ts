@@ -1,4 +1,4 @@
-import type { StateAnnual } from '../data/shutoffs-types';
+import type { StateAnnual, OwnershipMetrics } from '../data/shutoffs-types';
 import data from '../data/shutoffs.json';
 import {
   computeStatesForNational,
@@ -93,4 +93,8 @@ export function getNationalRate({ fuel, metric }: Pick<MetricControls, 'fuel' | 
 
 export function getStatesForNational(controls: MetricControls): StateNationalRow[] {
   return computeStatesForNational(data.aggregates.state_annual as StateAnnual[], controls);
+}
+
+export function getOwnershipMetrics(): OwnershipMetrics | null {
+  return (data as any).ownership_metrics ?? null;
 }

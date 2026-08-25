@@ -4,7 +4,7 @@ import Masthead from '../components/Masthead.astro';
 import ExploreTabNav from '../components/explore/ExploreTabNav.astro';
 import NationalTrendsView from '../components/explore/NationalTrendsView';
 import { getYear, getAllStateAnnual } from '../lib/shutoffs';
-import { getNationalTotals, getNationalRate } from '../lib/national';
+import { getNationalTotals, getNationalRate, getOwnershipMetrics } from '../lib/national';
 
 const year = getYear();
 const totals = getNationalTotals();
@@ -14,6 +14,7 @@ const shutoffRates = {
   gas: getNationalRate({ fuel: 'gas', metric: 'shutoffs' }),
   combined: getNationalRate({ fuel: 'combined', metric: 'shutoffs' }),
 };
+const ownership = getOwnershipMetrics();
 ---
 
 <BaseLayout
@@ -29,6 +30,7 @@ const shutoffRates = {
       totals={totals}
       stateAnnual={stateAnnual}
       shutoffRates={shutoffRates}
+      ownership={ownership}
       client:load
     />
   </main>

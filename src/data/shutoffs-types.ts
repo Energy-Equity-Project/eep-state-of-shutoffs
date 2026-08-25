@@ -113,6 +113,54 @@ export interface CostMetrics {
   cost_changes_2020_to_2024: CostChange[];
 }
 
+export interface OwnershipRow {
+  ownership: string;
+  utility_count: number;
+  customers: number | null;
+  shutoffs: number | null;
+  share_of_national_shutoffs: number | null;
+  weighted_shutoff_rate: number | null;
+}
+
+export interface RateBucketDef {
+  key: string;
+  label: string;
+  min: number;
+  max: number | null;
+}
+
+export interface RateBucketCell {
+  key: string;
+  utility_count: number;
+  share_of_rated_utilities: number;
+}
+
+export interface RateBucketRow {
+  ownership: string;
+  rated_utility_count: number;
+  unrated_utility_count: number;
+  buckets: RateBucketCell[];
+}
+
+export interface OwnershipFuelMetrics {
+  national_shutoffs_total: number | null;
+  national_customers_total: number | null;
+  rows: OwnershipRow[];
+  rate_bucket_rows: RateBucketRow[];
+}
+
+export interface OwnershipMetrics {
+  source_file: string;
+  year: number;
+  ownership_groups: string[];
+  other_includes: string[];
+  excludes_bad_data_rows: boolean;
+  excluded_utility_count: number;
+  rate_buckets: RateBucketDef[];
+  electric: OwnershipFuelMetrics;
+  gas: OwnershipFuelMetrics;
+}
+
 export interface ShutoffsData {
   generated_at: string;
   source_file: string;
@@ -126,4 +174,5 @@ export interface ShutoffsData {
   };
   cost_metrics: CostMetrics;
   household_metrics: HouseholdMetrics;
+  ownership_metrics: OwnershipMetrics;
 }

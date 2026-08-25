@@ -9,17 +9,20 @@ import {
   METRIC_NOUNS_PLURAL,
 } from '../../lib/national-constants';
 import type { Fuel, Metric, NationalSummary } from '../../lib/national-constants';
-import type { StateAnnual } from '../../data/shutoffs-types';
+import type { StateAnnual, OwnershipMetrics } from '../../data/shutoffs-types';
 import MetricBar from './MetricBar';
 import HexMap from './HexMap';
 import NationalKpiRow from './NationalKpiRow';
 import ScrollableRankList from './ScrollableRankList';
+import OwnershipTable from './OwnershipTable';
+import RateDistributionTable from './RateDistributionTable';
 
 interface Props {
   year: number;
   totals: NationalSummary;
   stateAnnual: StateAnnual[];
   shutoffRates: { electric: number; gas: number; combined: number };
+  ownership: OwnershipMetrics | null;
 }
 
 function getNationalCount(totals: NationalSummary, fuel: Fuel, metric: Metric): number {
@@ -44,7 +47,7 @@ function getOtherFuelLabel(fuel: string): string {
   return 'individual fuels';
 }
 
-export default function NationalTrendsView({ year, totals, stateAnnual, shutoffRates }: Props) {
+export default function NationalTrendsView({ year, totals, stateAnnual, shutoffRates, ownership }: Props) {
   const { controls, onChange } = useMetricControls();
   const { fuel, metric, unit } = controls;
 
@@ -142,6 +145,9 @@ export default function NationalTrendsView({ year, totals, stateAnnual, shutoffR
           <ScrollableRankList rows={statesData} unit={unit} />
         </div>
       </div>
+
+      {ownership && <OwnershipTable metrics={ownership} />}
+      {ownership?.rate_buckets && <RateDistributionTable metrics={ownership} />}
     </div>
   );
 }
