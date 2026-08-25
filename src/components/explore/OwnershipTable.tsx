@@ -51,7 +51,7 @@ export default function OwnershipTable({ metrics }: Props) {
             onChange={setFuel}
           />
         </div>
-        <div className="overflow-x-auto">
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full min-w-[640px] text-[14px]">
             <thead>
               <tr className="text-[10px] uppercase tracking-[0.12em] text-[--color-text-secondary] border-b border-[--color-ink]">
@@ -156,6 +156,95 @@ export default function OwnershipTable({ metrics }: Props) {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div className="md:hidden space-y-3">
+          {(() => {
+            const maxShare = Math.max(
+              ...fuelData.rows.map((r) => r.share_of_national_shutoffs ?? 0),
+              0,
+            );
+            return fuelData.rows.map((row) => {
+              const share = row.share_of_national_shutoffs ?? 0;
+              const barWidth = maxShare > 0 ? (share / maxShare) * 100 : 0;
+              return (
+                <div key={row.ownership}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span
+                      style={{
+                        width: '10px',
+                        height: '10px',
+                        flexShrink: 0,
+                        background: ownershipSwatchColor(row.ownership),
+                      }}
+                    />
+                    <span className="text-[13px] text-[--color-ink]">{row.ownership}</span>
+                  </div>
+                  <div className="h-[6px] bg-[--color-muted] rounded-sm overflow-hidden mb-1">
+                    <div
+                      className="h-full rounded-sm"
+                      aria-hidden="true"
+                      style={{
+                        width: `${barWidth.toFixed(1)}%`,
+                        backgroundColor: ownershipSwatchColor(row.ownership),
+                      }}
+                    />
+                  </div>
+                  <div
+                    className="grid grid-cols-3 text-[11px] tabular-nums"
+                    style={{ fontFamily: 'var(--font-sans)' }}
+                  >
+                    <span className="text-left text-[--color-text-tertiary]">
+                      <b className="text-[--color-ink]">
+                        {row.weighted_shutoff_rate !== null
+                          ? formatPercent(row.weighted_shutoff_rate)
+                          : '—'}
+                      </b>{' '}
+                      rate
+                    </span>
+                    <span className="text-center text-[--color-text-tertiary]">
+                      <b className="text-[--color-ink]">
+                        {row.shutoffs !== null ? formatCount(row.shutoffs) : '—'}
+                      </b>{' '}
+                      shutoffs
+                    </span>
+                    <span className="text-right text-[--color-text-tertiary]">
+                      <b className="text-[--color-ink]">
+                        {row.share_of_national_shutoffs !== null
+                          ? formatPercent(row.share_of_national_shutoffs)
+                          : '—'}
+                      </b>{' '}
+                      of national
+                    </span>
+                  </div>
+                </div>
+              );
+            });
+          })()}
+          <div className="border-t border-[--color-ink] pt-3 font-medium">
+            <div className="mb-1 text-[13px] text-[--color-ink]">All {fuel} utilities</div>
+            <div
+              className="grid grid-cols-3 text-[11px] tabular-nums"
+              style={{ fontFamily: 'var(--font-sans)' }}
+            >
+              <span className="text-left text-[--color-text-tertiary]">
+                <b className="text-[--color-ink]">
+                  {totalRate !== null ? formatPercent(totalRate) : '—'}
+                </b>{' '}
+                rate
+              </span>
+              <span className="text-center text-[--color-text-tertiary]">
+                <b className="text-[--color-ink]">
+                  {fuelData.national_shutoffs_total !== null
+                    ? formatCount(fuelData.national_shutoffs_total)
+                    : '—'}
+                </b>{' '}
+                shutoffs
+              </span>
+              <span className="text-right text-[--color-text-tertiary]">
+                <b className="text-[--color-ink]">100%</b> of national
+              </span>
+            </div>
+          </div>
         </div>
         <p className="mt-3 text-[12px] text-[--color-text-tertiary] leading-relaxed">
           Weighted rate = all shutoffs in the class ÷ all residential customers in the class.
