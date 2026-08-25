@@ -9,6 +9,17 @@ interface Props {
 
 type FuelKey = 'electric' | 'gas';
 
+const OWNERSHIP_COLORS: Record<string, string> = {
+  'Investor Owned': 'var(--color-accent)',
+  Municipal: 'var(--color-pipeline-fill)',
+  Cooperative: 'var(--color-pipeline-reconnect)',
+  Other: 'var(--color-neutral-bar)',
+};
+
+function ownershipSwatchColor(ownership: string): string {
+  return OWNERSHIP_COLORS[ownership] ?? 'var(--color-neutral-bar)';
+}
+
 export default function OwnershipTable({ metrics }: Props) {
   const [fuel, setFuel] = useState<FuelKey>('electric');
   const fuelData = metrics[fuel];
@@ -55,7 +66,19 @@ export default function OwnershipTable({ metrics }: Props) {
             <tbody>
               {fuelData.rows.map((row) => (
                 <tr key={row.ownership} className="border-b border-[--color-border-light]">
-                  <td className="py-2 text-[--color-ink]">{row.ownership}</td>
+                  <td className="py-2 text-[--color-ink]">
+                    <div className="flex items-center gap-2">
+                      <span
+                        style={{
+                          width: '10px',
+                          height: '10px',
+                          flexShrink: 0,
+                          background: ownershipSwatchColor(row.ownership),
+                        }}
+                      />
+                      {row.ownership}
+                    </div>
+                  </td>
                   <td
                     className="py-2 text-right tabular-nums"
                     style={{ fontFamily: 'var(--font-sans)' }}
