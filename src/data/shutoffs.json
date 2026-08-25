@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-15T15:35:31.069796+00:00",
+  "generated_at": "2026-08-25T17:29:35.735862+00:00",
   "source_file": "20-04-2026-eia-112-shutoffs.csv",
   "year": 2024,
   "records": [
@@ -18321,5 +18321,98 @@
         "moe": 0.23
       }
     ]
+  },
+  "ownership_metrics": {
+    "source_file": "10-07-2026-eia-112-utility-annual.csv",
+    "year": 2024,
+    "ownership_groups": [
+      "Investor Owned",
+      "Municipal",
+      "Cooperative",
+      "Other"
+    ],
+    "other_includes": [
+      "Federal",
+      "Political Subdivision",
+      "State"
+    ],
+    "excludes_bad_data_rows": true,
+    "excluded_utility_count": 145,
+    "electric": {
+      "national_shutoffs_total": 12576426,
+      "national_customers_total": 132455090.08333336,
+      "rows": [
+        {
+          "ownership": "Investor Owned",
+          "utility_count": 169,
+          "customers": 99866845.25000003,
+          "shutoffs": 9070850,
+          "share_of_national_shutoffs": 0.7212581698488904,
+          "weighted_shutoff_rate": 0.09082944371871005
+        },
+        {
+          "ownership": "Municipal",
+          "utility_count": 449,
+          "customers": 12336049.166666664,
+          "shutoffs": 1687785,
+          "share_of_national_shutoffs": 0.13420227654502162,
+          "weighted_shutoff_rate": 0.13677409819013514
+        },
+        {
+          "ownership": "Cooperative",
+          "utility_count": 517,
+          "customers": 16166751.666666666,
+          "shutoffs": 1652688,
+          "share_of_national_shutoffs": 0.13141157909250212,
+          "weighted_shutoff_rate": 0.10222758622609301
+        },
+        {
+          "ownership": "Other",
+          "utility_count": 51,
+          "customers": 4085443.9999999995,
+          "shutoffs": 165103,
+          "share_of_national_shutoffs": 0.013127974513585975,
+          "weighted_shutoff_rate": 0.04041249861704137
+        }
+      ]
+    },
+    "gas": {
+      "national_shutoffs_total": 1457571,
+      "national_customers_total": 70506936.35757574,
+      "rows": [
+        {
+          "ownership": "Investor Owned",
+          "utility_count": 236,
+          "customers": 65814234.43333332,
+          "shutoffs": 1256407,
+          "share_of_national_shutoffs": 0.8619868260276858,
+          "weighted_shutoff_rate": 0.019090201547093566
+        },
+        {
+          "ownership": "Municipal",
+          "utility_count": 519,
+          "customers": 3593006.25,
+          "shutoffs": 164938,
+          "share_of_national_shutoffs": 0.11315949617548647,
+          "weighted_shutoff_rate": 0.04590529170384827
+        },
+        {
+          "ownership": "Cooperative",
+          "utility_count": 25,
+          "customers": 421373.4242424243,
+          "shutoffs": 8764,
+          "share_of_national_shutoffs": 0.00601274311851704,
+          "weighted_shutoff_rate": 0.020798653868018692
+        },
+        {
+          "ownership": "Other",
+          "utility_count": 37,
+          "customers": 678322.2500000003,
+          "shutoffs": 27462,
+          "share_of_national_shutoffs": 0.018840934678310696,
+          "weighted_shutoff_rate": 0.04048518237460147
+        }
+      ]
+    }
   }
 }
